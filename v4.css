@@ -34,10 +34,14 @@
 /* ---------------- 1 newsletter: her five pictures; on phones all five fit, smaller */
 .v4-pics i.pend-pic{display:grid;place-items:center;background:var(--dbeige);padding:10px;text-align:center}
 .v4-pics i.pend-pic span{font:italic 13px/1.4 var(--body);color:#6d6258}
-.v4-pics i:nth-child(1){background-position:50% 22%}
+.v4-pics i:nth-child(1){background-position:50% 40%}.v4-pics i:nth-child(n+2){background-position:50% 50%}.v4-pics i:nth-child(4){background-position:50% 35%}
 @media (max-width:760px){
-  .nlp-pics.v4-pics{grid-template-columns:repeat(5,1fr);height:min(30vw,130px)}
+  /* 12/22 his word "make the photos fit the frame": the desktop layout, smaller, so every picture keeps its shape */
+  .nlp-pics.v4-pics{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:auto;aspect-ratio:1.9}
   .nlp-pics.v4-pics i:nth-child(n){display:block}
+  .nlp-pics.v4-pics i:nth-child(1){grid-column:1;grid-row:1/3}
+  .nlp-pics.v4-pics i:nth-child(2){grid-column:2;grid-row:1}.nlp-pics.v4-pics i:nth-child(3){grid-column:3;grid-row:1}
+  .nlp-pics.v4-pics i:nth-child(4){grid-column:2;grid-row:2}.nlp-pics.v4-pics i:nth-child(5){grid-column:3;grid-row:2}
   .v4-pics i.pend-pic span{font-size:9px}
 }
 
@@ -94,10 +98,11 @@
 
 /* 3c the quote band, and More About Us */
 .qband{background:var(--teal4);color:#fff;padding-block:clamp(48px,6vw,88px);text-align:center}
-.qband figure{margin:0 auto;max-width:44em}
+.qband figure{margin:0 auto;max-width:none}   /* 12/22: the quote runs the full width of More About Us, from the M to the end of its line */
 .qband .qm{display:block;font:400 72px/0.6 var(--display);color:rgb(255 255 255/.45);height:30px}
 .qband blockquote{margin:0}
-.qband blockquote p{font:400 clamp(19px,1.7vw,26px)/1.5 var(--display)}
+.qband blockquote p{font:400 clamp(22px,2.75vw,42px)/1.42 var(--display);text-align:justify;text-align-last:center;hyphens:none}
+@media (max-width:760px){.qband blockquote p{text-align:center;font-size:clamp(21px,5.6vw,26px)}}
 .qband figcaption{margin-top:26px;padding-top:20px;border-top:1px solid rgb(255 255 255/.35);font-size:14px;display:flex;flex-direction:column;gap:4px;max-width:340px;margin-inline:auto}
 .qband figcaption b{font:italic 400 20px var(--display)}
 .more-about{padding-block:clamp(48px,6vw,80px)}
@@ -141,6 +146,8 @@
 .ent h2{font-size:clamp(34px,3.6vw,54px)}
 .ent-sub{font:400 clamp(22px,2.3vw,34px)/1.2 var(--display);color:var(--wheel);margin-top:6px}
 .ent-p{max-width:42em;margin-top:20px}
+.fw4-rule{border:0;height:2px;width:100%;background:#A59480;margin:0 0 clamp(40px,5vw,80px)}   /* the logo's brown: separates HER Enterprise from Our Leadership Principles */
+.v4.fw4{padding-top:0}
 .fw4-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(36px,4.5vw,64px)}
 .fw4-h{font:400 clamp(30px,3vw,46px)/1.1 var(--display)}
 .fw4-list{list-style:none;padding:0;margin:26px 0 0}
@@ -167,7 +174,15 @@
    scrolls through Build, Own, Amplify, Protect, and the teal line follows the scroll. Motion off: one screen, the stages by tap. */
 @media (prefers-reduced-motion:no-preference){
   .js .fw4-track{height:calc(100vh - var(--nav) + 210vh)}
-  .js .fw4-grid{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));margin-top:0;padding-block:clamp(16px,3vh,40px);align-content:center}
+  .js .fw4-pin{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(14px,2.5vh,32px)}
+  .js .fw4-grid{margin-top:clamp(24px,3.5vh,48px)}
+  .js .fw4-wheel{max-width:min(560px,calc(100vh - var(--nav) - 250px))}
+  .js .fw4 .ent h2{font-size:clamp(30px,3.1vw,48px)}.js .fw4 .ent-p{margin-top:12px}
+  @media (max-width:900px){
+    .js .fw4-pin{display:contents}
+    .js .fw4-grid{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));padding-block:clamp(16px,3vh,40px);align-content:center}
+    .js .fw4-wheel{max-width:min(400px,42vh)}
+  }
   .js .fw4-arc{transition:none}
   .js section.fw4{overflow:visible}   /* every section clips (V1's rule); a clipping section would stop the wheel holding on screen */
 }
@@ -291,3 +306,24 @@ dialog.claim[open]{display:block}
 
 .mml4-set{overflow:hidden}.mml4-set img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}   /* 12/21: a still of Bryanna on the set, from her class 'Build Your Roster' (6:40) */
 
+/* 12/22: Micro Masterclasses page, her Section 6 */
+.m-steps4 li p{font-size:clamp(15px,1.15vw,17px);line-height:1.5;max-width:22ch;margin:0}
+.m-first-copy .m-sub{font:400 clamp(22px,2vw,30px)/1.25 var(--display);margin:10px 0 18px}
+.m-first-copy .m-lead+.m-lead{margin-top:6px}
+.m-hero .m-earn{margin-top:22px}
+.m-vid{position:relative}
+.m-vid .pend{position:absolute;left:16px;right:16px;bottom:16px;background:rgb(251 250 247/.94);padding:10px 14px;font-size:14px;line-height:1.4}
+.m-who h2{font-size:clamp(30px,3.6vw,52px);margin-bottom:clamp(24px,3vw,40px)}
+.m-who .m-filter{margin-bottom:clamp(28px,3.5vw,48px)}
+.m-classes{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);max-width:1200px}
+.m-classes .m-k{margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#386D68}
+.m-classes h3{font:400 clamp(21px,1.8vw,27px)/1.25 var(--display);margin:8px 0 0}
+.m-classes .m-by,.m-lib-grid .m-by{margin-top:10px;font-size:15px}
+.m-classes li[hidden]{display:none}
+@media (max-width:900px){.m-classes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.m-classes{grid-template-columns:minmax(0,1fr)}}
+.m-first .m-lead{font-size:clamp(20px,1.7vw,26px);line-height:1.3;max-width:28ch}
+.m-hero h1{font-size:clamp(40px,min(4.4vw,9svh),80px)}
+.mml4 h2 .mml4-teal{color:#17a3a5}
+.mml4 .mml4-earn{margin:18px 0 24px}
+.mml4 h2{margin-bottom:22px}

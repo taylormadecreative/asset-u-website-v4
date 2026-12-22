@@ -66,12 +66,12 @@ if(fw){
     nodes.forEach(function(x,j){x.classList.toggle('hollow',i>0&&j===i-1)})}
   function line(l){if(arc){l=Math.max(.001,Math.min(1,l));arc.style.strokeDasharray=l+' '+(1-l)}}
   var scrolled=!still&&track&&getComputedStyle(track).height!=='auto'&&track.offsetHeight>innerHeight*1.5;
-  function prog(){var r=track.getBoundingClientRect(),run=track.offsetHeight-(innerHeight-(parseFloat(getComputedStyle($('.fw4-grid',fw)).top)||0));return Math.max(0,Math.min(1,-r.top/Math.max(1,run)))}
+  function prog(){var r=track.getBoundingClientRect(),run=track.offsetHeight-(innerHeight-(parseFloat(getComputedStyle($('.fw4-pin',fw)).top)||parseFloat(getComputedStyle($('.fw4-grid',fw)).top)||0));return Math.max(0,Math.min(1,-r.top/Math.max(1,run)))}
   function onScroll(){var p=prog();stage(Math.min(3,Math.floor(p*4)));line(.036+p*(1-.036))}
   if(scrolled){
     var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
     addEventListener('resize',onScroll);onScroll();
-    lis.forEach(function(x,i){$('button',x).addEventListener('click',function(){var r=track.getBoundingClientRect(),run=track.offsetHeight-(innerHeight-(parseFloat(getComputedStyle($('.fw4-grid',fw)).top)||0));
+    lis.forEach(function(x,i){$('button',x).addEventListener('click',function(){var r=track.getBoundingClientRect(),run=track.offsetHeight-(innerHeight-(parseFloat(getComputedStyle($('.fw4-pin',fw)).top)||parseFloat(getComputedStyle($('.fw4-grid',fw)).top)||0));
       scrollTo({top:scrollY+r.top+run*(i+.5)/4,behavior:'smooth'})})});
   }else{
     lis.forEach(function(x,i){$('button',x).addEventListener('click',function(){stage(i);line(i/4+.036)})});

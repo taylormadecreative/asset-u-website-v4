@@ -198,10 +198,7 @@ $$('.cn-paths').forEach(function(box){
   }
   /* first ask: shortly after the visit begins */
   if(force||!ss('au-nl-1')){ss('au-nl-1','1');setTimeout(function(){auto('timer')},force?600:2500)}else firstDone=true;
-  /* second ask: when the visitor reaches the footer, after the first ask has been answered */
-  var end=$('.foot');
-  if(end&&'IntersectionObserver' in window){var eio=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting||!firstDone||x.open||ss('au-nl-2'))return;ss('au-nl-2','1');eio.disconnect();auto('end')})},{threshold:.25});eio.observe(end)}
+  /* 12/21 sync: no second ask at the footer; it opens once, on arrival */
 })();
 
 /* ------------------------------------------------ Micro Masterclasses: the line at the top fills as the page is read; one skill at a time */
