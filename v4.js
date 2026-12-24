@@ -51,7 +51,7 @@ if(bf){
       im.src=bu(bpre,i);bfr.push(im)}};
     var bnear=new IntersectionObserver(function(es){if(es[0].isIntersecting){bnear.disconnect();bload()}},{rootMargin:'150% 0px'});
     var bon=new IntersectionObserver(function(es){if(es[0].isIntersecting&&es[0].intersectionRatio>=.6){bseen=true;bon.disconnect();bplay()}},{threshold:[0,.6,1]});
-    bnear.observe(bf);bon.observe(bf);
+    bnear.observe(bf);bon.observe(bsmall?bf:bf.closest('section'));
   }
 }
 

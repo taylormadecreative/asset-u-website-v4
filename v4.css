@@ -63,19 +63,33 @@
 /* ---------------- 3b Our Business Strategy, as Nestlé lays it out */
 .strat h2{font-size:clamp(34px,3.6vw,54px)}
 .strat-in{max-width:40em;margin-top:22px;font-size:clamp(17px,1.25vw,20px)}
-/* 12/21 his ask: light card, her wording beside the tan glass-ball film (frames in img/balls, played once by v4.js when it scrolls into view) */
-.obj{margin-top:clamp(40px,5vw,72px);background:var(--bone);color:var(--charcoal);border-radius:6px;padding:clamp(24px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,3.4vw,52px);align-items:center}
-.obj-k{color:#6d6258;font-size:15px;letter-spacing:.02em}
-.obj-n{font:400 clamp(56px,6.2vw,100px)/1 var(--display);margin-top:10px}
-.obj-l{font:400 clamp(24px,2.3vw,34px)/1.2 var(--display);margin-top:12px}
-.obj-l em{font-style:normal;color:#0F8B8D}
-.obj-c{margin-top:18px;color:#4a4244;font-size:clamp(15px,1.1vw,17px)}
-.obj-s{margin-top:6px;font-size:13px;color:#7a6e64}
-.obj-film{position:relative;margin:0;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:#E9DAC6}
+/* 12/23 his word: the 1 million objective fills the screen like the V3 number film: the floor runs edge to edge, the words on the left,
+   the spheres on the right. The stage colours are taken from the rendered floor and the film's edges are masked, so there is no seam. */
+.v4.strat{position:relative;overflow:hidden;background:linear-gradient(#EFE5D6,#e4d5c2 13%,#e7d8c5 32%,#f1e1cd);color:var(--charcoal)}
+.strat .wrap{position:relative;z-index:1;width:100%}
+.obj{margin-top:clamp(28px,4.5vh,56px)}
+.obj-k{color:#5c5249;font-size:15px;letter-spacing:.02em}
+.obj-n{font:400 clamp(64px,min(7vw,14vh),124px)/1 var(--display);margin-top:6px;white-space:nowrap}
+.obj-l{font:400 clamp(24px,min(2.3vw,4.6vh),38px)/1.16 var(--display);margin-top:14px;max-width:15em}
+.obj-l em{font-style:normal;color:#0A7173}
+.obj-c{margin-top:clamp(14px,2.2vh,24px);color:#3d3633;font-size:clamp(15px,1.1vw,17px)}
+.obj-s{margin-top:8px;font-size:13px;color:#5f554c}
+.obj-film{margin:0;pointer-events:none}
 .obj-film img,.obj-film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .obj-film canvas{opacity:0}
 .obj-film.live canvas{opacity:1}
-@media (max-width:900px){.obj{grid-template-columns:1fr}}
+.obj-film.live img{visibility:hidden}
+@media (min-width:901px){
+  .strat .wrap>*{max-width:47%}.strat h2{max-width:none!important;white-space:nowrap}
+  .obj-film{--fw:max(92vw,138vh);position:absolute;width:var(--fw);height:calc(var(--fw)*.5625);left:calc(72.5vw - var(--fw)*.51);bottom:calc(var(--fw)*-.035);
+    -webkit-mask-image:linear-gradient(#0000,#000 22%),linear-gradient(90deg,#0000 2%,#000 24%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(#0000,#000 22%),linear-gradient(90deg,#0000 2%,#000 24%);mask-composite:intersect}
+}
+@media (max-width:900px){
+  .v4.strat{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--nav));padding-block:48px 20px}
+  .obj-film{order:2;position:relative;width:128vw;margin:-6vw 0 0 -15.3vw;aspect-ratio:16/9;
+    -webkit-mask-image:linear-gradient(#0000,#000 22%,#000 90%,#0000);mask-image:linear-gradient(#0000,#000 22%,#000 90%,#0000)}
+}
 .pr-h{font:400 clamp(26px,2.4vw,36px)/1.15 var(--display);text-align:center;margin-top:clamp(56px,7vw,96px)}
 .pr-sub{text-align:center;color:#6d6258;margin-top:8px}
 .pr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(28px,3.4vw,44px);align-items:start;max-width:1100px;margin-inline:auto}
@@ -146,8 +160,7 @@
 .ent h2{font-size:clamp(34px,3.6vw,54px)}
 .ent-sub{font:400 clamp(22px,2.3vw,34px)/1.2 var(--display);color:var(--wheel);margin-top:6px}
 .ent-p{max-width:42em;margin-top:20px}
-.fw4-rule{border:0;height:2px;width:100%;background:#A59480;margin:0 0 clamp(40px,5vw,80px)}   /* the logo's brown: separates HER Enterprise from Our Leadership Principles */
-.v4.fw4{padding-top:0}
+.v4.fw4{padding-block:clamp(48px,5vw,72px)}
 .fw4-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(36px,4.5vw,64px)}
 .fw4-h{font:400 clamp(30px,3vw,46px)/1.1 var(--display)}
 .fw4-list{list-style:none;padding:0;margin:26px 0 0}
@@ -160,14 +173,14 @@
 .fw4-wheel{position:relative;max-width:560px;width:100%;justify-self:center;container-type:inline-size}
 .fw4-svg{position:relative;z-index:1;overflow:visible}
 /* colours measured from her reference 10 */
-.fw4-ring{fill:none;stroke:#D6CEC3;stroke-width:1.6}
+.fw4-ring{fill:none;stroke:#C9BDAE;stroke-width:1.6}
 .fw4-arc{fill:none;stroke:#428A8E;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:0 1;transition:stroke-dasharray .9s var(--ease)}
 .fw4-word{font:400 60px var(--display);fill:#252123;opacity:0;transition:opacity .45s var(--ease)}
 .fw4-word.on{opacity:1}
-.fw4-cap{font:500 12px var(--body);letter-spacing:.24em;fill:#A39684}
+.fw4-cap{font:500 12px var(--body);letter-spacing:.24em;fill:#75695A}
 .fw4-node{fill:#428A8E;stroke:#428A8E;stroke-width:2.4;transition:fill .4s}
 .fw4-node.hollow{fill:#fff}
-.fw4-ghost{position:absolute;z-index:0;left:50%;top:62%;transform:translateX(-50%);font:400 19cqw/1 var(--display);color:#F3F1ED;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}   /* 12/21: behind the wheel only, never over the stage text */
+.fw4-ghost{position:absolute;z-index:0;left:50%;top:62%;transform:translateX(-50%);font:400 19cqw/1 var(--display);color:#E2D9CF;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}   /* 12/21: behind the wheel only, never over the stage text */
 .fw4-copy{position:relative;z-index:2}
 .fw4-ghost.on{opacity:1}
 /* 12/21 (his note): the wheel turns with the scroll. The section is tall; the wheel and its stages hold on screen while the page
@@ -180,7 +193,7 @@
   .js .fw4 .ent h2{font-size:clamp(30px,3.1vw,48px)}.js .fw4 .ent-p{margin-top:12px}
   @media (max-width:900px){
     .js .fw4-pin{display:contents}
-    .js .fw4-grid{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));padding-block:clamp(16px,3vh,40px);align-content:center}
+    .js .fw4-grid{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));margin-top:0;padding-block:20px;align-content:start}
     .js .fw4-wheel{max-width:min(400px,42vh)}
   }
   .js .fw4-arc{transition:none}
@@ -285,6 +298,7 @@ dialog.claim[open]{display:block}
 .sv-card{position:absolute;inset:0;margin:0;border-radius:8px;overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
 .sv-card.on{opacity:1;transform:none;pointer-events:auto}
 .sv-card img{width:100%;height:100%;object-fit:cover}
+.sv-card img[src*="sv-athlete"]{object-position:16% 50%}
 .sv-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;background:linear-gradient(transparent,rgb(20 18 19/.75));color:#E6C268;font:600 11.5px var(--body);letter-spacing:.18em}
 .sv4-ctl{display:flex;justify-content:center;gap:10px;margin-top:14px}
 .sv4-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--lite);cursor:pointer;font-size:15px}
@@ -327,3 +341,53 @@ dialog.claim[open]{display:block}
 .mml4 h2 .mml4-teal{color:#17a3a5}
 .mml4 .mml4-earn{margin:18px 0 24px}
 .mml4 h2{margin-bottom:22px}
+/* 12/23, her Section 1: "The ASSET-U Newsletter (one line)" on PC and phone; the flywheel title keeps its TM beside it on phones */
+.nlp-body{container-type:inline-size}
+.nlp h2{white-space:nowrap;font-size:min(38px,8.3cqi)}
+@media (max-height:500px) and (orientation:landscape){.nlp h2{font-size:24px}}
+@media (max-width:480px){.fw4-h{font-size:min(30px,7vw)}}
+
+/* 12/23 his word: HER Enterprise sits right on top of The ASSET-U Flywheel, the wheel beside both; one section, one colour */
+@media (min-width:901px){
+  .v4.fw4{padding-block:0}
+  .fw4 .fw4-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ent wheel" "copy wheel";column-gap:clamp(24px,4vw,64px);row-gap:clamp(20px,4vh,40px);align-content:center;padding-block:clamp(20px,4vh,56px)}
+  .fw4 .fw4-grid{display:contents}
+  .fw4 .ent{grid-area:ent;align-self:end}
+  .fw4 .fw4-copy{grid-area:copy;align-self:start}
+  .fw4 .fw4-wheel{grid-area:wheel;align-self:center;max-width:min(560px,calc(100vh - var(--nav) - 90px))!important}
+  .fw4 .ent-sub{font-size:clamp(20px,1.9vw,30px);text-wrap:balance}
+  .fw4 .fw4-h{font-size:clamp(26px,2.4vw,38px)}
+  .fw4 .fw4-list{margin-top:18px}
+}
+@media (min-width:901px) and (max-height:760px){
+  .js .fw4 .ent h2{font-size:30px}.fw4 .ent-sub{font-size:20px}.js .fw4 .ent-p{margin-top:8px;font-size:14px}
+  .fw4 .fw4-h{font-size:26px}.fw4 .fw4-list{margin-top:10px}.fw4-li button{padding-block:7px}.fw4-li b{font-size:19px}.fw4-li span{font-size:14px}
+}
+
+/* 12/23 his word: "go back to the way everything was laid out before ... i just wanted the section to take up the screen on a scroll".
+   The layout, widths and type are the originals; a section is only made as tall as the screen under the nav, its content centred.
+   (The wide version he turned down is kept in before-doc-match-12-23.) More About Us stays exactly as it was. */
+.prio .pr-h{margin-top:0}
+.pr-pic[data-i="3"]{object-position:50% 6%}
+@media (min-width:901px){
+  .v4-page{--sh:calc(100vh - var(--nav))}
+  .strat,.prio,.qband,.vm,.dv4-sec,.sv4,.mml4,.faq,.v4-page .connect{min-height:var(--sh);display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+  .strat>.wrap,.prio>.wrap,.qband>.wrap,.vm>.wrap,.dv4-sec>.wrap,.sv4>.wrap,.mml4>.wrap,.faq>.wrap,.connect>.wrap{width:100%}
+  .v4-page .prio,.v4-page .vm,.v4-page .dv4-sec,.v4-page .sv4,.v4-page .mml4,.v4-page .faq,.v4-page .connect{--pad:28px}
+  /* the org chart and the closing screen were just over one screen: only the gaps close up */
+  .dv4-tree{height:32px}.dv4-tree::before,.dv4-tree i{height:16px}.dv4-tree i{top:16px}
+  .dv4-rule{margin:24px auto 12px}
+  .connect .hair{margin-bottom:22px}.connect h2{font-size:clamp(42px,min(6.6vw,10vh),104px)}
+  /* the team photo is a screen with its title; the people start on the next */
+  #assets{padding-top:28px}
+  .group-pic{margin-top:28px}
+  /* his note: Who We Are larger */
+  .v4-door .v4-who{font-size:clamp(20px,min(2.1vw,4.2vh),42px);line-height:1.38;max-width:calc(100vw - max(0px,(100vw - 1360px)/2) - var(--gutter) - min(46vw,var(--sh)*.6667) - 3vw)}
+  /* the opening's buttons stay on the screen */
+  .v4-page .hero h1{font-size:clamp(44px,min(8.2vw,12.6vh),132px)}
+}
+@media (max-width:900px){
+  .qband,.prio,.vm,.mml4,.faq,.v4-page .connect{min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+}
+/* menu links land exactly under the nav (html already carries scroll-padding for it; these used to add it twice) */
+.v4-page :is(#strategy,#priorities,#principles,#vision,#flywheel,#divisions,#assets,#who-we-serve,#mml,#what-we-do,#questions,#connect){scroll-margin-top:0}
