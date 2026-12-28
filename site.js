@@ -13,13 +13,13 @@ function setMenu(o){if(!burger)return;burger.setAttribute('aria-expanded',o);men
 burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
 menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
-matchMedia('(min-width:1181px)').addEventListener('change',function(){setMenu(false)});
+matchMedia('(min-width:1200px)').addEventListener('change',function(){setMenu(false)});
 
 /* gold lines draw once; portraits and tiles open once; the nav marks the section on screen */
 if('IntersectionObserver' in window){
   $$('.team,.groups').forEach(function(x){x.classList.add('rv')});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});$$('[data-in]').forEach(function(n){io.observe(n)});
-  var links=$$('.links a[href^="#"]:not(.btn)');var sp=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){if(a.getAttribute('href').split('/')[0]==='#'+e.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})})},{rootMargin:'-45% 0px -50% 0px'});$$('main section[id],.door').forEach(function(s){sp.observe(s)})}
+}
 else $$('[data-in]').forEach(function(n){n.classList.add('in')});
 addEventListener('beforeprint',function(){$$('img[loading=lazy]').forEach(function(i){i.loading='eager'})});
 
@@ -196,9 +196,13 @@ $$('.cn-paths').forEach(function(box){
     if(d.hidden){d.addEventListener('visibilitychange',function v(){if(d.hidden)return;d.removeEventListener('visibilitychange',v);auto(how)});return}
     show(null,how);
   }
-  /* first ask: shortly after the visit begins */
-  if(force||!ss('au-nl-1')){ss('au-nl-1','1');setTimeout(function(){auto('timer')},force?600:2500)}else firstDone=true;
-  /* 12/21 sync: no second ask at the footer; it opens once, on arrival */
+  /* 12/27, her Final Changes: after 30 seconds or halfway down the page, whichever comes first; once per visitor every 30 days */
+  var seen=+ls('au-nl-seen')||0,asked=false;
+  function ask(how){if(asked)return;asked=true;removeEventListener('scroll',half);ls('au-nl-seen',String(Date.now()));auto(how)}
+  function half(){var h=root.scrollHeight-innerHeight;if(h>0&&scrollY>=h*.5)ask('half')}
+  if(force)setTimeout(function(){ask('timer')},600);
+  else if(Date.now()-seen>30*864e5){setTimeout(function(){ask('timer')},30000);addEventListener('scroll',half,{passive:true})}else firstDone=true;
+
 })();
 
 /* ------------------------------------------------ Micro Masterclasses: the line at the top fills as the page is read; one skill at a time */

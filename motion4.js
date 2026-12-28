@@ -41,11 +41,11 @@ mm.add({big:'(min-width:1101px) and (prefers-reduced-motion:no-preference)',smal
     .to(q,{open:1,duration:.38,ease:'power2.inOut',onUpdate:paint},.12)
     .to('.hero-copy',{autoAlpha:0,duration:.1},.17)
     .fromTo(door,{backgroundColor:'#FBFAF7'},{backgroundColor:'#EDE7E1',duration:.4},.12)
-    .fromTo('.door .label, .door .v4-who',{opacity:0},{opacity:1,duration:.08},.42);   /* her words: all at once (her doc) */
+    .fromTo('.door .section-title, .door .section-line, .door .v4-who, .door .who-cap',{opacity:0},{opacity:1,duration:.08},.42);   /* her words: all at once (her doc) */
   /* 3. Close */
   gsap.fromTo('.ln-u path',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.connect',start:'top 85%',end:'bottom bottom',scrub:.5}});
 
-  return function(){root.classList.remove('mo','small');door.style.cssText='';setTimeout(function(){gsap.killTweensOf('*');gsap.set('.hero-copy,.door,.door .label,.door .v4-who',{clearProps:'all'});door.style.cssText=''},120)};
+  return function(){root.classList.remove('mo','small');door.style.cssText='';setTimeout(function(){gsap.killTweensOf('*');gsap.set('.hero-copy,.door,.door .section-title,.door .section-line,.door .v4-who,.door .who-cap',{clearProps:'all'});door.style.cssText=''},120)};
 });
 addEventListener('load',function(){ScrollTrigger.refresh()});
 if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){ScrollTrigger.refresh()});

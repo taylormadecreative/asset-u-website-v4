@@ -43,7 +43,7 @@ h2{font-size:clamp(34px,4.6vw,66px);line-height:1.08;margin-top:20px}
 .btn-light{background:var(--bone);color:var(--charcoal)}
 .btn-light:hover{background:var(--white)}
 .btn-dark{background:var(--charcoal);color:var(--white)}
-.btn-dark:hover{background:var(--black)}
+.btn-dark:hover{background:#241F21}
 .btn-line{border-color:currentColor}
 .dark .btn-line:hover{background:var(--white);color:var(--charcoal);border-color:var(--white)}
 .link{display:inline-block;font-weight:600;font-size:15px;text-decoration:none;padding-block:10px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/100% 1px no-repeat;transition:background-size .35s var(--ease)}
