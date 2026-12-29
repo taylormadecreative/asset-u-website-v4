@@ -196,12 +196,8 @@ $$('.cn-paths').forEach(function(box){
     if(d.hidden){d.addEventListener('visibilitychange',function v(){if(d.hidden)return;d.removeEventListener('visibilitychange',v);auto(how)});return}
     show(null,how);
   }
-  /* 12/27, her Final Changes: after 30 seconds or halfway down the page, whichever comes first; once per visitor every 30 days */
-  var seen=+ls('au-nl-seen')||0,asked=false;
-  function ask(how){if(asked)return;asked=true;removeEventListener('scroll',half);ls('au-nl-seen',String(Date.now()));auto(how)}
-  function half(){var h=root.scrollHeight-innerHeight;if(h>0&&scrollY>=h*.5)ask('half')}
-  if(force)setTimeout(function(){ask('timer')},600);
-  else if(Date.now()-seen>30*864e5){setTimeout(function(){ask('timer')},30000);addEventListener('scroll',half,{passive:true})}else firstDone=true;
+  /* 12/29, her Round 2: 1 second after the page loads; once every visit until she subscribes */
+  if(force||!ss('au-nl-2')){ss('au-nl-2','1');setTimeout(function(){auto('timer')},force?600:1000)}else firstDone=true;
 
 })();
 
