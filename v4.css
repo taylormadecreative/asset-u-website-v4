@@ -961,7 +961,7 @@ dialog.claim:has(.au-form.sent) .cl-head h2,dialog.claim:has(.au-form.sent) .cl-
 }
 .sv-card picture{display:contents}
 /* 9: a short laptop screen still holds all of Connect */
-@media (min-width:901px) and (max-height:800px){
+@media (min-width:901px) and (max-height:760px){
   .v4-page .connect.v4c.v4c2{padding-top:40px;padding-bottom:22px}
   .v4-page .connect.v4c2 .mark{top:40px;height:210px}
   .v4c2 .section-title{font-size:clamp(34px,3.2vw,44px)!important}
@@ -970,4 +970,25 @@ dialog.claim:has(.au-form.sent) .cl-head h2,dialog.claim:has(.au-form.sent) .cl-
   .v4c2 .cn-nl-form{margin-top:14px}
   .v4c2 .f input,.v4c2 .cn-sub,.v4c2 .acts .btn{height:46px;min-height:46px}
   .v4c2 .cn-nl-go{margin-top:10px}.v4c2 .cn-nl-priv{margin-top:8px}
+}
+
+/* 12/29 test pass */
+/* Connect on the shortest laptops (her 1366 x 650): everything from the title to the small print still on one screen */
+@media (min-width:901px) and (max-height:680px){
+  .v4-page .connect.v4c.v4c2{padding-top:26px;padding-bottom:16px}
+  .v4-page .connect.v4c2 .mark{top:26px;height:190px}
+  .v4c2 .cn-nl-form{margin-top:10px}
+  .v4c2 .cn-nl-go{margin-top:8px}.v4c2 .cn-nl-priv{margin-top:6px}
+}
+/* Who We Are on phones: the words take the room they need and her picture fills what is left (the last paragraph ran onto the picture) */
+@media (max-width:1100px) and (orientation:portrait){
+  .door.v4-door,html:not(.mo) .door.v4-door{display:grid!important;grid-template-columns:100%;grid-template-rows:auto minmax(210px,1fr);align-items:stretch!important;align-content:stretch;padding-bottom:0}
+  html:not(.mo) .door.v4-door{grid-template-rows:auto 56vh}
+  .v4-door>.wrap{width:100%;align-self:start;padding-bottom:22px}
+  .v4-door>.v4-door-pic{position:relative;inset:auto;width:100%;height:auto;min-height:0}
+  .v4-door-pic img{top:0;bottom:auto;height:100%}
+}
+@media (max-width:1100px) and (orientation:portrait) and (max-height:740px){
+  .v4-door .v4-who{font-size:16px!important;line-height:1.42!important}
+  .mo.small .v4-door .wrap{padding-top:calc(var(--nav2) + 24px)}
 }
