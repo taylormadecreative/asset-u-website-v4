@@ -992,3 +992,23 @@ dialog.claim:has(.au-form.sent) .cl-head h2,dialog.claim:has(.au-form.sent) .cl-
   .v4-door .v4-who{font-size:16px!important;line-height:1.42!important}
   .mo.small .v4-door .wrap{padding-top:calc(var(--nav2) + 24px)}
 }
+/* 12/30 Connect, until her cover file arrives: Connect on the left, the newsletter in its own framed panel on the right.
+   Her words, type sizes, field and button sizes are unchanged. With the cover (.has-cover) her Round 2 layout applies as before. */
+.v4c2:not(.has-cover) .mark{display:none!important}
+.v4c2:not(.has-cover) .cn-nl{border-top:0;background:#2C2729;border:1px solid rgb(251 250 247/.22);border-radius:6px;padding:26px 22px 22px;margin-top:34px}
+@media (min-width:901px){
+  .v4-page .connect.v4c2:not(.has-cover){align-content:center}
+  .v4c2:not(.has-cover) .cn-main{max-width:none;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:clamp(32px,5vw,88px)}
+  .v4c2:not(.has-cover) .cn-main>*{grid-column:1}
+  .v4c2:not(.has-cover) .cn-main>.section-title{grid-row:2}
+  .v4c2:not(.has-cover) .cn-main>.section-line{grid-row:3}
+  .v4c2:not(.has-cover) .cn-main>.copy{grid-row:4}
+  .v4c2:not(.has-cover) .cn-main>.acts{grid-row:5}
+  .v4c2:not(.has-cover) .cn-main>.cn-nl{grid-column:2;grid-row:1/-1;align-self:center;justify-self:end;width:100%;max-width:700px;margin:0;padding:clamp(24px,4.4vh,44px) clamp(24px,2.8vw,44px) clamp(22px,3.8vh,38px)}
+}
+@media (min-width:901px) and (max-height:760px){
+  .v4c2:not(.has-cover) .cn-nl-h{font-size:clamp(32px,3.05vw,44px)!important}
+  .v4c2:not(.has-cover) .cn-nl-l{font-size:clamp(22px,2.02vw,29px);margin-top:8px}
+  .v4c2:not(.has-cover) .f input,.v4c2:not(.has-cover) .cn-sub,.v4c2:not(.has-cover) .acts .btn{height:52px;min-height:52px}
+  .v4c2:not(.has-cover) .cn-nl-form{margin-top:16px}
+}
